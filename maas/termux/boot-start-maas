@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Termux:Boot hook (installed to ~/.termux/boot/): start sshd and the MaaS stack after the tablet reboots.
+# exec, not background: this task must stay running so Termux keeps its foreground service (see maas-run).
+termux-wake-lock
+sshd
+sleep 20  # give Wi-Fi time to connect before cloudflared starts
+exec "$HOME/maas/termux/maas-run"

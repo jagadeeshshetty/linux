@@ -1,0 +1,36 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Control the MaaS stack inside Termux: maasctl start|stop|restart|status|url|logs [name]
+set -u
+MAAS="$HOME/maas"
+PIDFILE="$MAAS/logs/supervisor.pid"
+mkdir -p "$MAAS/logs"
+[ -f "$HOME/.maas.env" ] && set -a && . "$HOME/.maas.env" && set +a
+
+running() { [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; }
+
+case "${1:-status}" in
+  start)
+    if running; then echo "already running (pid $(cat "$PIDFILE"))"; exit 0; fi
+    # Hand maas-run to TermuxService as a background task (what Termux:Boot does), so it is owned by
+    # Termux's foreground service, not by this shell or an ssh session.
+    am startservice --user 0 -n com.termux/com.termux.app.TermuxService \
+      -a com.termux.service_execute -d "file://$MAAS/termux/maas-run" \
+      --ez com.termux.execute.background true >/dev/null
+    for _ in 1 2 3 4 5 6 7 8 9 10; do running && break; sleep 1; done
+    if running; then echo "started (pid $(cat "$PIDFILE"))"; else echo "failed to start; see $MAAS/logs/supervisor.out"; exit 1; fi
+    ;;
+  stop)
+    running && kill "$(cat "$PIDFILE")" && sleep 3
+    rm -f "$PIDFILE"
+    echo "stopped"
+    ;;
+  restart) "$0" stop; "$0" start ;;
+  status)
+    if running; then echo "running (pid $(cat "$PIDFILE"))"; else echo "not running"; fi
+    curl -s --max-time 3 "http://127.0.0.1:${MAAS_PORT:-8080}/healthz" && echo
+    [ -f "$MAAS/logs/public-url.txt" ] && echo "public: $(cat "$MAAS/logs/public-url.txt")"
+    ;;
+  url) cat "$MAAS/logs/public-url.txt" 2>/dev/null || echo "no quick-tunnel URL yet" ;;
+  logs) tail -n 50 -f "$MAAS/logs/${2:-supervisor}.log" ;;
+  *) echo "usage: maasctl start|stop|restart|status|url|logs [name]"; exit 1 ;;
+esac

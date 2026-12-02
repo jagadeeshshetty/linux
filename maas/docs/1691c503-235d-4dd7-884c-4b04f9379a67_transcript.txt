@@ -1,0 +1,28 @@
+[00:00:00.000 --> 00:00:04.000]  In the drawer, the old phone is my server.
+[00:00:04.000 --> 00:00:06.000]  The website is live for 4 hours.
+[00:00:06.000 --> 00:00:07.500]  Bill 0.
+[00:00:07.500 --> 00:00:10.000]  But not Oracle or AWS.
+[00:00:10.000 --> 00:00:12.500]  Only a free app and a free tunnel.
+[00:00:12.500 --> 00:00:13.500]  Step 1.
+[00:00:13.500 --> 00:00:16.000]  Install a thermox in the old phone.
+[00:00:16.000 --> 00:00:17.000]  From the F-Droid.
+[00:00:17.000 --> 00:00:18.000]  Step 2.
+[00:00:18.000 --> 00:00:19.000]  Two commands.
+[00:00:19.000 --> 00:00:21.500]  A web server, a cloud-flare tunnel.
+[00:00:21.500 --> 00:00:22.500]  Step 3.
+[00:00:22.500 --> 00:00:24.500]  The tunnel gives a public link.
+[00:00:24.500 --> 00:00:25.500]  Look at this.
+[00:00:25.500 --> 00:00:27.500]  On the other phone, my site has opened.
+[00:00:27.500 --> 00:00:30.500]  Now, the old phone's wifi is closed.
+[00:00:30.500 --> 00:00:31.500]  Site Guy Up.
+[00:00:31.500 --> 00:00:32.500]  Wifi On.
+[00:00:32.500 --> 00:00:33.500]  Site Vapus.
+[00:00:33.500 --> 00:00:36.500]  That means the server is the same phone.
+[00:00:36.500 --> 00:00:38.500]  Now people will say, phone will be hot.
+[00:00:38.500 --> 00:00:40.500]  It's a charger, keep the screen closed.
+[00:00:40.500 --> 00:00:42.500]  It's a small site for a coffee.
+[00:00:42.500 --> 00:00:45.500]  But this will not work if the battery is on.
+[00:00:45.500 --> 00:00:48.500]  The thermox is broken by battery optimisation.
+[00:00:48.500 --> 00:00:50.500]  All commands are in the PDF.
+[00:00:50.500 --> 00:00:52.500]  Comment your phone and follow it.
+[00:00:52.500 --> 00:00:56.500]  Send that friend to whom the old phone is on.

@@ -366,7 +366,7 @@ Next lesson: **Day 2 — Read, search and process files using `cat`, `less`, `he
 # 🚀 Extended practical course — Weeks 2, 3 and 4
 
 > **How to use this section:** Work through the lessons in order. Run commands in the environment specified in each lesson. The examples use a fictional QA application so you can connect Linux and Docker concepts to real work.
->
+> 
 > **Important progress rule:** These are lessons and exercises, not automatically completed milestones. Tick a task only after you have run it and checked the result.
 
 ## 🧭 Environment reminder
@@ -689,6 +689,47 @@ Hello from Debian
 Stop the server with `Ctrl+C` in the first shell.
 
 **Docker networking lesson:** This server is reachable from within the container. To reach it from the Mac, Docker normally needs a published port such as `-p 8000:8000` when the container is created. We will practise port publishing in Week 3.
+
+### Find which process is using a port
+
+Real-life example: a dev server fails to start with "address already in use", or you find an old server still running on a port. Find out what owns the port, then stop it.
+
+```bash
+# 1. List every process listening on a TCP port
+lsof -nP -iTCP -sTCP:LISTEN
+
+# 2. Check one specific port (example: 5185)
+lsof -nP -i :5185
+
+# 3. See the full command, parent PID and uptime of that process
+ps -o pid,ppid,etime,command -p <PID>
+
+# 4. See which folder the process was started from
+lsof -a -p <PID> -d cwd
+
+# 5. Stop it gracefully (SIGTERM), then confirm the port is free
+kill <PID>
+lsof -nP -iTCP:5185 -sTCP:LISTEN   # no output = port is free
+```
+
+What the flags mean:
+
+| Flag                 | Meaning                                                           |
+| -------------------- | ----------------------------------------------------------------- |
+| `-n`                 | Show IP addresses instead of resolving host names (faster)        |
+| `-P`                 | Show port numbers instead of service names (`5185`, not a name)   |
+| `-iTCP`              | Only TCP network connections                                      |
+| `-sTCP:LISTEN`       | Only sockets that are listening (servers)                         |
+| `-i :5185`           | Anything using port 5185, including client connections            |
+| `-a -p <PID> -d cwd` | AND the filters: for this PID, show its current working directory |
+
+How to read the output:
+
+- `*:5185 (LISTEN)` — listening on **all** addresses, so other devices on the network can reach it.
+- `127.0.0.1:5185` or `[::1]:5185` — listening on **localhost only**.
+- `... -> [::1]:5185 (CLOSED)` — a client connection to the port, not the server itself.
+
+`lsof` is built into macOS. Inside Debian, install it with `apt install -y lsof`, or use the alternative `ss -ltnp` (from `iproute2`). Use `kill -9 <PID>` only if a normal `kill` does not stop the process.
 
 - [ ] Day 5 networking practice completed
 
@@ -1281,23 +1322,27 @@ Write a short answer for each:
 
 # 🧠 Quick command memory sheet
 
-| Need to…                            | Start with                           |
-| ----------------------------------- | ------------------------------------ |
-| See current directory               | `pwd`                                |
-| List files, including hidden ones   | `ls -la`                             |
-| Search text in logs                 | `grep -n 'ERROR' file.log`           |
-| Find log files                      | `find . -name '*.log'`               |
-| Follow new log entries              | `tail -f file.log`                   |
-| Inspect processes                   | `ps aux`                             |
-| Check disk space                    | `df -h`                              |
-| Inspect a script's exit code        | `echo $?`                            |
-| Inspect running containers          | `docker ps`                          |
-| Inspect all containers              | `docker ps -a`                       |
-| Read container output               | `docker logs <container>`            |
-| Open a shell in a running container | `docker exec -it <container> bash`   |
-| Build an image                      | `docker build -t name:tag .`         |
-| Publish a port                      | `docker run -p HOST:CONTAINER image` |
-| Create persistent named storage     | `docker volume create name`          |
+| Need to…                            | Start with                              |
+| ----------------------------------- | --------------------------------------- |
+| See current directory               | `pwd`                                   |
+| List files, including hidden ones   | `ls -la`                                |
+| Search text in logs                 | `grep -n 'ERROR' file.log`              |
+| Find log files                      | `find . -name '*.log'`                  |
+| Follow new log entries              | `tail -f file.log`                      |
+| Inspect processes                   | `ps aux`                                |
+| List all listening ports            | `lsof -nP -iTCP -sTCP:LISTEN`           |
+| Find what is using a port           | `lsof -nP -i :5185`                     |
+| Show a process's full command       | `ps -o pid,ppid,etime,command -p <PID>` |
+| Stop a process gracefully           | `kill <PID>`                            |
+| Check disk space                    | `df -h`                                 |
+| Inspect a script's exit code        | `echo $?`                               |
+| Inspect running containers          | `docker ps`                             |
+| Inspect all containers              | `docker ps -a`                          |
+| Read container output               | `docker logs <container>`               |
+| Open a shell in a running container | `docker exec -it <container> bash`      |
+| Build an image                      | `docker build -t name:tag .`            |
+| Publish a port                      | `docker run -p HOST:CONTAINER image`    |
+| Create persistent named storage     | `docker volume create name`             |
 
 ---
 

@@ -1,0 +1,18 @@
+{
+  "port": 8080,
+  "appsDir": "../apps",
+  "home": "/the-stocks/",
+  "apps": [
+    {
+      "name": "the-stocks",
+      "prefix": "/the-stocks",
+      "dist": "the-stocks/dist",
+      "api": [
+        { "prefix": "/the-stocks/api", "rewrite": "/api", "target": "http://127.0.0.1:5179" },
+        { "prefix": "/api", "target": "http://127.0.0.1:5179" }
+      ],
+      "start": "node the-stocks/server.cjs",
+      "env": { "STOCKS_API_PORT": "5179" }
+    }
+  ]
+}

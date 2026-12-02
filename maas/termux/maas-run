@@ -1,0 +1,10 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Run the MaaS supervisor in the foreground. Must be started as a Termux service task (Termux:Boot, or
+# `maasctl start`, which goes through TermuxService): while the task is running Termux keeps a foreground
+# service, so Android does not kill it as an "empty" background process.
+MAAS="$HOME/maas"
+mkdir -p "$MAAS/logs"
+[ -f "$HOME/.maas.env" ] && set -a && . "$HOME/.maas.env" && set +a
+termux-wake-lock 2>/dev/null || true
+echo $$ >"$MAAS/logs/supervisor.pid"
+exec node "$MAAS/server/supervisor.mjs" >>"$MAAS/logs/supervisor.out" 2>&1
